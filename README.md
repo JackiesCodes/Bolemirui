@@ -27,7 +27,7 @@ Storage), designed to deploy on **Vercel**.
      to its own members.
    - `0003_storage.sql` — creates the private `farm-photos` storage bucket used for
      animal photos, with policies scoped by farm.
-3. In **Project Settings → API**, copy the **Project URL** and **anon public key**.
+3. In **Project Settings → API**, copy the **Project URL** and **anon public** / **publishable** key.
 4. In **Authentication → URL Configuration**, add your local (`http://localhost:3000/auth/callback`)
    and production (`https://your-app.vercel.app/auth/callback`) callback URLs.
 
@@ -41,7 +41,7 @@ cp .env.local.example .env.local
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
 ## 3. Run locally
@@ -61,7 +61,7 @@ via the `handle_new_user` database trigger.
 1. Push this repository to GitHub.
 2. Import the repo in [Vercel](https://vercel.com/new).
 3. Add the same two environment variables (`NEXT_PUBLIC_SUPABASE_URL`,
-   `NEXT_PUBLIC_SUPABASE_ANON_KEY`) in the Vercel project settings.
+   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) in the Vercel project settings.
 4. Deploy. Update your Supabase auth redirect URLs to include the production domain.
 
 ## Project structure
